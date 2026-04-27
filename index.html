@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modern contact form with elegant design and smooth interactions">
+  <title>Contact Us — Get in Touch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated background orbs -->
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <main class="container">
+    <div class="form-card">
+      <!-- Left panel — branding -->
+      <div class="form-card__sidebar">
+        <div class="sidebar-content">
+          <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="10" fill="rgba(255,255,255,0.15)"/>
+              <path d="M12 20L18 14L24 20L18 26Z" fill="white"/>
+              <path d="M18 14L24 20L30 14L24 8Z" fill="rgba(255,255,255,0.6)"/>
+            </svg>
+          </div>
+          <h1>Let's Connect</h1>
+          <p>We'd love to hear from you. Fill out the form and our team will get back to you within 24 hours.</p>
+          <div class="sidebar-features">
+            <div class="feature">
+              <span class="feature-icon">⚡</span>
+              <span>Quick Response</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🔒</span>
+              <span>Secure & Private</span>
+            </div>
+            <div class="feature">
+              <span class="feature-icon">🌍</span>
+              <span>Global Support</span>
+            </div>
+          </div>
+        </div>
+        <p class="sidebar-footer">© 2026 Formify. All rights reserved.</p>
+      </div>
+
+      <!-- Right panel — form -->
+      <div class="form-card__body">
+        <h2>Send us a message</h2>
+        <p class="form-subtitle">All fields marked with <span class="required-star">*</span> are required.</p>
+
+        <form id="contactForm" novalidate>
+          <!-- Row: First & Last Name -->
+          <div class="form-row">
+            <div class="form-group" id="group-firstName">
+              <label for="firstName">First Name <span class="required-star">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="John" required>
+              <span class="error-msg" id="error-firstName"></span>
+            </div>
+            <div class="form-group" id="group-lastName">
+              <label for="lastName">Last Name <span class="required-star">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
+              <span class="error-msg" id="error-lastName"></span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group" id="group-email">
+            <label for="email">Email Address <span class="required-star">*</span></label>
+            <input type="email" id="email" name="email" placeholder="john.doe@example.com" required>
+            <span class="error-msg" id="error-email"></span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group" id="group-phone">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
+            <span class="error-msg" id="error-phone"></span>
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group" id="group-subject">
+            <label for="subject">Subject <span class="required-star">*</span></label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>Select a topic…</option>
+              <option value="general">General Inquiry</option>
+              <option value="support">Technical Support</option>
+              <option value="billing">Billing & Payments</option>
+              <option value="partnership">Partnership</option>
+              <option value="feedback">Feedback</option>
+            </select>
+            <span class="error-msg" id="error-subject"></span>
+          </div>
+
+          <!-- Message -->
+          <div class="form-group" id="group-message">
+            <label for="message">Message <span class="required-star">*</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here…" required></textarea>
+            <span class="char-count"><span id="charCount">0</span> / 500</span>
+            <span class="error-msg" id="error-message"></span>
+          </div>
+
+          <!-- Terms -->
+          <div class="form-group form-group--checkbox" id="group-terms">
+            <label class="checkbox-label">
+              <input type="checkbox" id="terms" name="terms" required>
+              <span class="checkmark"></span>
+              <span>I agree to the <a href="#" id="termsLink">Terms of Service</a> and <a href="#" id="privacyLink">Privacy Policy</a></span>
+            </label>
+            <span class="error-msg" id="error-terms"></span>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-text">Send Message</span>
+            <span class="btn-loader" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" stroke="white" stroke-width="2" fill="none" stroke-dasharray="40" stroke-dashoffset="10"><animateTransform attributeName="transform" type="rotate" from="0 10 10" to="360 10 10" dur="0.8s" repeatCount="indefinite"/></circle></svg>
+            </span>
+          </button>
+        </form>
+
+        <!-- Success state -->
+        <div class="success-state" id="successState">
+          <div class="success-icon">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="30" stroke="url(#grad)" stroke-width="3" fill="none"/>
+              <path d="M20 33L28 41L44 25" stroke="url(#grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="check-path"/>
+              <defs><linearGradient id="grad" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+            </svg>
+          </div>
+          <h3>Message Sent!</h3>
+          <p>Thank you for reaching out. We'll get back to you within 24 hours.</p>
+          <button class="btn-reset" id="resetBtn">Send Another</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
